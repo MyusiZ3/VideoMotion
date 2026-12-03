@@ -26,7 +26,7 @@ Referensi di `assets/Refrence/Story` memakai properti, lingkungan, dan perubahan
 
 - `assets/ArchMotion-Spotify-Wrapped.blend` adalah master Blender Cycles. Scene `01 • WRAPPED MASTER` memuat timeline utuh beserta VO, efek suara, subtitle, dan watermark. Scene `02 • DESK / ARCHIVE / TWIN` dan `03 • ANGKOT` tersedia dalam file yang sama untuk penyuntingan. Model, tekstur, gambar sampul, dan audio sudah dipaketkan di dalam master.
 - Pengaturan master adalah 1080 × 1920, 120 fps, 6.840 frame, Cycles GPU dengan adaptive sampling dan denoising. Kredit dan tautan sumber aset CC0 tersedia di text datablock `README • ArchMotion Wrapped`.
-- `colab_wrapped_cycles.ipynb` membuka master yang sudah diunggah ke `MyDrive/VideoMotion`, merender dan menyusun timeline, menyimpan checkpoint batch ke Drive, lalu mengekspor MP4 120 fps dengan campuran audio Blender.
+- `colab_wrapped_cycles.ipynb` mengambil master dari link file Drive yang sudah diisi. Notebook merender dan menyusun timeline, menyimpan checkpoint batch ke Drive yang di-mount, lalu mengekspor MP4 120 fps dengan campuran audio Blender.
 - `assets/wrapped_story.blend` memuat set meja, arsip, dan Audio Twin. Sepuluh kamera diikat ke marker timeline. Scene ini menyimpan 5.772 frame, dengan 1.068 frame angkot disisipkan di Remotion.
 - `assets/wrapped_angkot.blend` memuat jendela angkot, interior, pakaian seragam, tangan, dan gerak earbud.
 - `public/media/spotify-wrapped-story.mp4` dan `public/media/spotify-wrapped-angkot.mp4` adalah dua klip Blender. Klip utama memakai 720 × 1280. Keduanya memakai 120 frame asli per detik.
