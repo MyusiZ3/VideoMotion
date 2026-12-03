@@ -9,7 +9,7 @@ import {
 import { MONO_FONT, UI_FONT } from "../fonts";
 
 export const TERMINAL_HEIGHT = 222;
-const TRANSCRIPT_WIDTH = 450;
+const TRANSCRIPT_WIDTH = 428;
 
 const COMMIT = {
   command: 'git commit -m "echoes of multo"',

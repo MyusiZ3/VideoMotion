@@ -34,13 +34,13 @@ const TAB_HEIGHT = 54;
 const CODE_TOP_PADDING = 28;
 const CODE_BOTTOM_PADDING = 42;
 const CODE_TOP = TITLE_HEIGHT + TAB_HEIGHT + CODE_TOP_PADDING;
+const TERMINAL_TOP =
+  CODE_TOP + CODE_LINES.length * CODE_LINE_HEIGHT + CODE_BOTTOM_PADDING;
+const EDITOR_HEIGHT = TERMINAL_TOP + TERMINAL_HEIGHT;
+const EDITOR_DEPTH = 28;
 const TERMINAL_CENTER = {
   x: (EXPLORER_WIDTH + EDITOR_WIDTH - AGENT_WIDTH) / 2,
-  y:
-    CODE_TOP +
-    CODE_LINES.length * CODE_LINE_HEIGHT +
-    CODE_BOTTOM_PADDING +
-    TERMINAL_HEIGHT / 2,
+  y: TERMINAL_TOP + TERMINAL_HEIGHT / 2,
 };
 const CHROME_BORDER = "1px solid #2b3043";
 const BRAND = "ArchMotion";
@@ -76,11 +76,19 @@ export const CodeEditorStage: React.FC<Props> = ({ frame, editorTitle }) => {
     ["#9ab2fa", "#a3aaff", "#e5a0be"],
   );
   const opticalY = height * (0.46 + 0.03 * cam.terminalFocus);
+  const oblique = Math.max(
+    smoothRamp(18, 56, Math.abs(cam.rotY)),
+    smoothRamp(14, 44, cam.rotX),
+  );
+  const perspective = 1400 - 75 * oblique;
+  const editorX = -cam.camX;
+  const editorY = -cam.camY;
   const particleMotion = {
     timeSec: t,
     width,
     height,
     cameraYaw: cam.rotY,
+    cameraPitch: cam.rotX,
     lamp,
     beat,
   };
@@ -113,7 +121,7 @@ export const CodeEditorStage: React.FC<Props> = ({ frame, editorTitle }) => {
         style={{
           position: "absolute",
           inset: 0,
-          perspective: "1400px",
+          perspective: `${perspective}px`,
           perspectiveOrigin: `${width / 2}px ${opticalY}px`,
         }}
       >
@@ -131,8 +139,54 @@ export const CodeEditorStage: React.FC<Props> = ({ frame, editorTitle }) => {
           <div
             style={{
               position: "absolute",
+              left: 0,
+              top: 0,
               width: EDITOR_WIDTH,
-              transform: `translate3d(${-cam.camX}px, ${-cam.camY}px, 0px)`,
+              height: EDITOR_HEIGHT,
+              transform: `translate3d(${editorX}px, ${editorY}px, ${-EDITOR_DEPTH}px)`,
+              borderRadius: 8,
+              backgroundColor: "#0c0e1a",
+            }}
+          />
+          {[0, EDITOR_WIDTH].map((edge) => (
+            <div
+              key={edge}
+              style={{
+                position: "absolute",
+                left: 0,
+                top: 0,
+                width: EDITOR_DEPTH,
+                height: EDITOR_HEIGHT,
+                transformOrigin: "0 0",
+                transform: `translate3d(${editorX + edge}px, ${editorY}px, 0px) rotateY(90deg)`,
+                background:
+                  "linear-gradient(90deg, #414b6a, #202638 30%, #0e1120)",
+              }}
+            />
+          ))}
+          {[0, EDITOR_HEIGHT].map((edge) => (
+            <div
+              key={edge}
+              style={{
+                position: "absolute",
+                left: 0,
+                top: 0,
+                width: EDITOR_WIDTH,
+                height: EDITOR_DEPTH,
+                transformOrigin: "0 0",
+                transform: `translate3d(${editorX}px, ${editorY + edge}px, 0px) rotateX(-90deg)`,
+                background:
+                  "linear-gradient(180deg, #3d4661, #1c2233 36%, #0e1120)",
+              }}
+            />
+          ))}
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              width: EDITOR_WIDTH,
+              transform: `translate3d(${editorX}px, ${editorY}px, 0px)`,
               backgroundColor: "#121522",
               borderRadius: 8,
               overflow: "hidden",

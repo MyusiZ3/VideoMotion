@@ -439,23 +439,42 @@ const FOCUS_LINES = CODE_LINES.flatMap((line, index) =>
 );
 
 export const getTypingFocus = (timeSec: number) => {
-  let focus = { line: 0, column: 0 };
+  let focusLine = 0;
+  let cameraLine = 0;
+  let cameraColumn = 0;
 
   for (let i = 0; i < FOCUS_LINES.length; i++) {
     const { line, index, length } = FOCUS_LINES[i];
     const previous = FOCUS_LINES[i - 1]?.line;
-    const column = getTypingProgress(line, timeSec) * length;
-    // Leave time to read diagnostics before following the next line.
-    const lead = previous?.badge || i === 1 ? 0.72 : 1.04;
-    const amount = previous
+    const column = getTypingProgress(line, timeSec + 0.15) * length;
+    const shortLead = previous?.badge !== undefined || i === 1;
+    const lead = shortLead ? 0.72 : 1.04;
+    const focusBlend = previous
       ? smoothRamp(line.typeStartSec - lead, line.typeStartSec + 0.24, timeSec)
       : 1;
+    const travel = previous
+      ? smoothRamp(
+          line.typeStartSec - lead - (shortLead ? 0.08 : 0.19),
+          line.typeStartSec + 0.24,
+          timeSec,
+        )
+      : 1;
+    // Begin the tilt before the last word lands. Save the lateral move for
+    // the gap so the trailing text and its diagnostic stay readable.
+    const lean = previous
+      ? (1 - travel) *
+        0.23 *
+        smoothRamp(
+          previous.typeEndSec - 0.64,
+          previous.typeEndSec + 0.18,
+          timeSec,
+        )
+      : 0;
 
-    focus = {
-      line: focus.line + (index - focus.line) * amount,
-      column: focus.column + (column - focus.column) * amount,
-    };
+    focusLine += (index - focusLine) * focusBlend;
+    cameraLine += (index - cameraLine) * (travel + lean);
+    cameraColumn += (column - cameraColumn) * (travel + lean * 0.14);
   }
 
-  return focus;
+  return { focusLine, cameraLine, cameraColumn };
 };

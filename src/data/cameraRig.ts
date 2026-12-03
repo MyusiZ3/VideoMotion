@@ -12,20 +12,27 @@ const CAMERA_KEYS = [
   [0.82, 1.56, 8, -9, -3.4, 105],
   [3.24, 1.94, 7, -6, -2.2, -65],
   [4.25, 1.83, 6, 5, 1.6, 44],
-  [6.95, 2.03, 7, 9, 3.3, -65],
-  [8.42, 1.35, 5, 5, 1.5, 92],
-  [9.48, 1.24, 5, 2, 0.5, 10],
+  // Orbit close to the caret while "buhay pa" is being typed, then open for the badge.
+  [5.2, 2.24, 8, 20, 1.9, -22],
+  [6.62, 2.91, 9, 56, 3.2, -49],
+  [7.38, 2.68, 8, 48, 2.7, -37],
+  [8.6, 1.77, 7, 25, 1.6, 91],
+  [9.62, 1.24, 5, 7, 0.5, 10],
 
   // The chorus arrives decisively and then holds through the next phrase.
   [10.56, 2.26, 7, -10, -3.2, -30],
   [12.35, 2.18, 7, -8, -2.6, -72],
   [13.66, 1.48, 6, -4, -1.2, 94],
-  [15.28, 1.91, 6, 3, 1.1, -18],
-  [17.68, 2.02, 6, 6, 2.1, -56],
-  [18.65, 1.76, 5, 4, 1.1, -15],
-  [20.1, 2.14, 8, -6, -2.0, -46],
-  [21.7, 2.1, 7, -7, -2.2, -64],
-  [22.9, 1.43, 5, -3, -0.8, 104],
+  // A low pass under the second chorus line.
+  [15.18, 2.06, 23, 5, 1.1, -24],
+  [16.5, 2.71, 42, 11, 1.8, -46],
+  [17.58, 2.52, 34, 7, 1.4, -54],
+  [18.85, 1.78, 13, 2, 0.6, -15],
+  // Mirror the orbit during "nakikita", keeping the angle through the diagnostic.
+  [20.04, 2.53, 8, -30, -2.0, -44],
+  [21.12, 2.98, 10, -54, -2.6, -52],
+  [22.17, 2.32, 9, -45, -2.1, 73],
+  [23.46, 1.62, 7, -20, -0.8, 20],
 
   // The middle opens up before tightening again on the repeated phrase.
   [24.66, 1.8, 6, 4, 1.8, -29],
@@ -38,16 +45,19 @@ const CAMERA_KEYS = [
   [35.8, 2.18, 6, 8, 2.7, -62],
   [36.92, 1.4, 5, 4, 1.2, 104],
 
-  // Bank into the terminal and let the lens settle on the prompt.
-  [38.58, 1.95, 6, -3, -1.2, -35],
-  [40.28, 2.07, 5, 3, 0.9, -43],
-  [41.55, 1.55, 5, 5, 1.5, 94],
+  // Dip under the editor as the light turns warm.
+  [38.58, 2.19, 24, -7, -1.6, -36],
+  [39.66, 2.73, 42, -10, -1.8, -47],
+  [40.61, 2.46, 34, -3, -0.7, 26],
+  [41.79, 1.62, 13, 4, 0.7, 87],
   [43.05, 2.3, 7, -8, -2.7, -42],
   [44.85, 2.15, 6, -6, -2.0, -57],
-  [45.46, 2.15, 6, -7.2, -2.6, -40],
-  [46.12, 2.19, 10, 4, 2.4, -14],
-  [TERMINAL_ARRIVAL_SEC, 2.225, 3, 1, 0.4, 0],
-  [48.5, 2.235, 2, 0.4, 0.15, 0],
+  // Carry the low angle into the first command and unwind across the push.
+  [45.46, 2.25, 23, -7.2, -2.6, -40],
+  [46.25, 2.27, 44, 13, 4.5, -14],
+  [TERMINAL_ARRIVAL_SEC, 2.28, 32, 5, 1.7, 0],
+  [47.54, 2.29, 15, 1.6, 0.7, 0],
+  [48.5, 2.3, 3, 0.4, 0.15, 0],
 ] as const;
 
 type CameraChannel = 1 | 2 | 3 | 4 | 5;
@@ -123,13 +133,24 @@ export const evaluateCameraPose = ({
   );
   // The camera drops toward the panel before swinging inward to the prompt.
   const arc = 4 * terminalFocus * (1 - terminalFocus);
-  const drift = (1 - terminalFocus) * smoothRamp(1, 1.9, shot.zoom);
+  const float =
+    smoothRamp(0.95, 1.7, shot.zoom) *
+    (1 - smoothRamp(CLIMAX_SEC + 2.56, TERMINAL_MOVE_START_SEC, timeSec));
   const holdLyric = smoothRamp(
     TERMINAL_MOVE_START_SEC,
     CLIMAX_SEC + 3.4,
     timeSec,
   );
-  const trackedColumn = mix(focus.column, FINAL_PHRASE_FOCUS.column, holdLyric);
+  const trackedColumn = mix(
+    focus.cameraColumn,
+    FINAL_PHRASE_FOCUS.cameraColumn,
+    holdLyric,
+  );
+  const trackedLine = mix(
+    focus.cameraLine,
+    FINAL_PHRASE_FOCUS.cameraLine,
+    holdLyric,
+  );
 
   return {
     camX:
@@ -139,22 +160,22 @@ export const evaluateCameraPose = ({
         terminalFocus,
       ) +
       arc * 62 +
-      Math.sin(timeSec * 1.17) * 2.4 * drift,
+      (Math.sin(timeSec * 0.96 + 0.4) * 6 + Math.sin(timeSec * 1.71) * 2.8) *
+        float,
     camY:
       mix(
-        codeTop +
-          (mix(focus.line, FINAL_PHRASE_FOCUS.line, holdLyric) + 0.5) *
-            lineHeight,
+        codeTop + (trackedLine + 0.5) * lineHeight,
         terminalCenter.y,
         terminalFocus,
       ) +
       arc * 76 +
-      Math.sin(timeSec * 0.79 + 0.4) * 2 * drift,
-    zoom: shot.zoom,
-    rotX: shot.rotX,
-    rotY: shot.rotY,
-    rotZ: shot.rotZ + Math.sin(timeSec * 0.82) * 0.16 * drift,
-    focusLine: focus.line,
+      (Math.sin(timeSec * 0.63 + 1.2) * 11 + Math.sin(timeSec * 1.3) * 3.5) *
+        float,
+    zoom: shot.zoom * (1 + Math.sin(timeSec * 1.28 + 0.7) * 0.009 * float),
+    rotX: shot.rotX + Math.sin(timeSec * 0.81 + 1.1) * 0.9 * float,
+    rotY: shot.rotY + Math.sin(timeSec * 0.73) * 1.15 * float,
+    rotZ: shot.rotZ + Math.sin(timeSec * 1.13) * 0.38 * float,
+    focusLine: focus.focusLine,
     focusDepth: smoothRamp(1, 2.2, shot.zoom),
     terminalFocus,
   };

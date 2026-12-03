@@ -30,9 +30,19 @@ export const EditorParticles: React.FC<{
   readonly width: number;
   readonly height: number;
   readonly cameraYaw: number;
+  readonly cameraPitch: number;
   readonly lamp: number;
   readonly beat: number;
-}> = ({ layer, timeSec, width, height, cameraYaw, lamp, beat }) => {
+}> = ({
+  layer,
+  timeSec,
+  width,
+  height,
+  cameraYaw,
+  cameraPitch,
+  lamp,
+  beat,
+}) => {
   const isFront = layer === "front";
   const tint = interpolateColors(lamp, [0, 1], ["#aabaff", "#ffc695"]);
 
@@ -43,7 +53,9 @@ export const EditorParticles: React.FC<{
         const dx =
           Math.sin(angle) * (isFront ? 38 : 23) +
           cameraYaw * (isFront ? -2 : -0.65);
-        const dy = Math.cos(angle * 0.83) * (isFront ? 60 : 33);
+        const dy =
+          Math.cos(angle * 0.83) * (isFront ? 60 : 33) +
+          (cameraPitch - 6) * (isFront ? -1.25 : -0.42);
         const glimmer = 0.55 + 0.3 * Math.sin(angle * 1.7);
         return (
           <span
