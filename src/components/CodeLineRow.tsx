@@ -63,11 +63,13 @@ const renderSlicedTokens = (
           : 0;
       const textShadow =
         glow > 0
-          ? `0 0 6px color-mix(in srgb, ${color} ${62 * glow}%, transparent), 0 0 23px color-mix(in srgb, ${color} ${82 * glow}%, transparent), 0 0 42px color-mix(in srgb, ${line.caretColor} ${42 * glow}%, transparent)`
+          ? `0 0 3px color-mix(in srgb, ${color} ${54 * glow}%, transparent), 0 0 15px color-mix(in srgb, ${color} ${39 * glow}%, transparent)`
           : undefined;
+      const textColor =
+        glow > 0 ? `color-mix(in srgb, ${color}, #fff ${12 * glow}%)` : color;
 
       return (
-        <span key={start} style={{ color, textShadow }}>
+        <span key={start} style={{ color: textColor, textShadow }}>
           {fragment.slice(0, visibleChars - start)}
         </span>
       );
@@ -147,10 +149,10 @@ export const CodeLineRow: React.FC<Props> = ({
     glowFade,
   );
 
-  const separation = smoothRamp(0, 3.5, focusDistance);
+  const separation = smoothRamp(0.3, 3.6, focusDistance);
   const highlight = 1 - smoothRamp(0, 1, focusDistance);
-  const dofOpacity = 1 - separation * (0.14 + 0.53 * focusDepth);
-  const dofBlur = separation * focusDepth * 3.8;
+  const dofOpacity = 1 - separation * (0.19 + 0.45 * focusDepth);
+  const dofBlur = smoothRamp(0.85, 3.9, focusDistance) * focusDepth * 2.65;
 
   return (
     <div
@@ -163,12 +165,12 @@ export const CodeLineRow: React.FC<Props> = ({
         alignItems: "center",
         fontFamily: MONO_FONT,
         fontSize: CODE_FONT_SIZE,
-        fontWeight: 500,
+        fontWeight: 600,
         fontVariantLigatures: "none",
         whiteSpace: "pre",
         opacity: dofOpacity,
         filter: dofBlur > 0.1 ? `blur(${dofBlur}px)` : undefined,
-        backgroundColor: `rgba(67, 81, 123, ${highlight * 0.24})`,
+        backgroundColor: `rgba(64, 82, 126, ${highlight * 0.18})`,
         borderBlock: `1px solid rgba(144, 163, 229, ${highlight * 0.13})`,
       }}
     >
@@ -264,7 +266,7 @@ export const CodeLineRow: React.FC<Props> = ({
               whiteSpace: "pre",
               pointerEvents: "none",
               scale: "1 -1",
-              opacity: highlight * (0.09 + 0.15 * focusDepth),
+              opacity: highlight * (0.065 + 0.09 * focusDepth),
               filter: "blur(1.2px)",
               WebkitMaskImage:
                 "linear-gradient(to top, rgba(0,0,0,0.92) 0%, transparent 88%)",
@@ -311,12 +313,12 @@ export const CodeLineRow: React.FC<Props> = ({
               position: "absolute",
               left: caretLeftPx,
               top: 13,
-              width: 4.5,
+              width: 5.2,
               height: 54,
               borderRadius: 3,
               backgroundColor: "#ffffff",
               opacity: caretOpacity,
-              boxShadow: `0 0 12px ${line.caretColor}, 0 0 30px ${line.caretColor}a0`,
+              boxShadow: `0 0 7px ${line.caretColor}, 0 0 18px ${line.caretColor}8c`,
               zIndex: 5,
             }}
           />

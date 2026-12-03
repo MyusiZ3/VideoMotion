@@ -1,6 +1,7 @@
 import type React from "react";
 import { Composition } from "remotion";
 import { MultoReff, multoReffSchema } from "./MultoReff";
+import { SpotifyWrapped, wrappedDuration, wrappedFps } from "./SpotifyWrapped";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -16,6 +17,14 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           editorTitle: "multo.ts",
         }}
+      />
+      <Composition
+        id="SpotifyWrapped"
+        component={SpotifyWrapped}
+        durationInFrames={wrappedDuration * wrappedFps}
+        fps={wrappedFps}
+        width={1080}
+        height={1920}
       />
     </>
   );

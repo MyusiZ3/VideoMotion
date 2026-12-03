@@ -187,7 +187,7 @@ export const CodeEditorStage: React.FC<Props> = ({ frame, editorTitle }) => {
               top: 0,
               width: EDITOR_WIDTH,
               transform: `translate3d(${editorX}px, ${editorY}px, 0px)`,
-              backgroundColor: "#121522",
+              backgroundColor: "#0e111d",
               borderRadius: 8,
               overflow: "hidden",
               outline: CHROME_BORDER,
@@ -300,7 +300,7 @@ export const CodeEditorStage: React.FC<Props> = ({ frame, editorTitle }) => {
                       alignItems: "center",
                       gap: 10,
                       padding: "0 19px",
-                      backgroundColor: "#121522",
+                      backgroundColor: "#0e111d",
                       borderRight: CHROME_BORDER,
                       boxShadow: `inset 0 2px ${accent}`,
                       fontWeight: 600,
@@ -405,7 +405,7 @@ export const CodeEditorStage: React.FC<Props> = ({ frame, editorTitle }) => {
         style={{
           background:
             "radial-gradient(64% 45% at 74% 41%, #e9a059, transparent 70%)",
-          opacity: lamp * 0.12,
+          opacity: lamp * 0.07,
           mixBlendMode: "screen",
           pointerEvents: "none",
         }}
@@ -414,7 +414,7 @@ export const CodeEditorStage: React.FC<Props> = ({ frame, editorTitle }) => {
       <AbsoluteFill
         style={{
           background:
-            "radial-gradient(86% 73% at 50% 47%, transparent 40%, rgba(2, 3, 7, 0.72) 100%)",
+            "radial-gradient(86% 73% at 50% 47%, transparent 46%, rgba(2, 3, 7, 0.64) 100%)",
           pointerEvents: "none",
         }}
       />

@@ -31,7 +31,7 @@ const TerminalCommand: React.FC<{
   const progress = Math.min(1, (timeSec - cue.start) / (cue.end - cue.start));
 
   return (
-    <div style={{ color: "#e4e9fa" }}>
+    <div style={{ color: "#f3f6ff" }}>
       <span style={{ color: accent, marginRight: 12 }}>›</span>
       {cue.command.slice(0, Math.floor(progress * cue.command.length))}
       {progress < 1 && <span style={{ color: accent }}>▏</span>}
@@ -64,7 +64,7 @@ export const EditorTerminal: React.FC<{
       style={{
         height: TERMINAL_HEIGHT,
         boxSizing: "border-box",
-        backgroundColor: "#10121b",
+        backgroundColor: "#0b0f19",
         borderTop: "1px solid #303346",
         fontFamily: UI_FONT,
       }}
@@ -102,7 +102,7 @@ export const EditorTerminal: React.FC<{
             padding: "19px 26px",
             fontFamily: MONO_FONT,
             fontSize: 22,
-            color: "#a1a9be",
+            color: "#b9c3d8",
             opacity: 1 - smoothRamp(46.07, COMMIT.start, timeSec),
           }}
         >
@@ -120,6 +120,7 @@ export const EditorTerminal: React.FC<{
             margin: "12px auto 0",
             fontFamily: MONO_FONT,
             fontSize: 22,
+            fontWeight: 600,
             lineHeight: "31px",
             fontVariantLigatures: "none",
             whiteSpace: "pre",
@@ -127,13 +128,13 @@ export const EditorTerminal: React.FC<{
         >
           <TerminalCommand cue={COMMIT} timeSec={timeSec} accent={accent} />
           <div
-            style={{ marginLeft: 26, color: "#a4acc5", opacity: commitOutput }}
+            style={{ marginLeft: 26, color: "#c3cce2", opacity: commitOutput }}
           >
             [main 2a7c1ef] echoes of multo
           </div>
           <TerminalCommand cue={PUSH} timeSec={timeSec} accent={accent} />
           <div
-            style={{ marginLeft: 26, color: "#a1e6c4", opacity: pushOutput }}
+            style={{ marginLeft: 26, color: "#b4f4d0", opacity: pushOutput }}
           >
             ✓ main → origin/main
           </div>

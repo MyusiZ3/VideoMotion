@@ -43,14 +43,14 @@ export type CodeLineSpec = {
 };
 
 export const TOKEN_COLORS: Record<TokenType, string> = {
-  keyword: "#c792ea",
-  function: "#38bdf8",
-  method: "#60a5fa",
-  string: "#fb7185",
-  variable: "#4ade80",
-  punct: "#fde047",
-  comment: "#64748b",
-  operator: "#c084fc",
+  keyword: "#dcb6ff",
+  function: "#79ddff",
+  method: "#97beff",
+  string: "#ffa0ad",
+  variable: "#86f0a5",
+  punct: "#ffe98c",
+  comment: "#9ba7bf",
+  operator: "#cea7ff",
 };
 
 export const CLIP_DURATION_SEC = 48.5;
