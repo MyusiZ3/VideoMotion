@@ -14,12 +14,7 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         schema={multoReffSchema}
         defaultProps={{
-          artist: "Cup of Joe",
-          songTitle: "Multo",
-          primaryAccent: "#7c3aed",
-          secondaryAccent: "#38bdf8",
-          particleIntensity: 1,
-          showHud: true,
+          editorTitle: "multo.ts",
         }}
       />
     </>
