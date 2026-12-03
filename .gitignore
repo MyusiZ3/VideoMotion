@@ -26,3 +26,8 @@ venv/
 *.log
 .DS_Store
 Thumbs.db
+
+# Local source media & lyrics (keep out of public repo)
+assets/
+public/audio/
+
